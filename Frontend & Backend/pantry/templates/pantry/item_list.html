@@ -1,0 +1,71 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Pantry Items{% endblock %}
+
+{% block content %}
+<h2>Pantry Items</h2>
+
+<!-- Search + category filter form. Both fields use GET so results
+     show up in the URL, e.g. /items/?q=rice&category=grains -->
+<form method="get" class="search-form">
+  <input type="text" name="q" placeholder="Search by name" value="{{ query }}" />
+  <select name="category">
+    <option value="">All Categories</option>
+    {% for value, label in categories %}
+      <option value="{{ value }}" {% if value == selected_category %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<div class="form-actions">
+  <a href="{% url 'pantry:item_add' %}" class="btn btn-primary">+ Add New Item</a>
+</div>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Quantity</th>
+    <th>Unit</th>
+    <th>Price</th>
+    <th>Purchase Date</th>
+    <th>Expiry Date</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+  {% for item in items %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.get_category_display }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.get_unit_display }}</td>
+      <td>₹{{ item.price }}</td>
+      <td>{{ item.purchase_date }}</td>
+      <td>{{ item.expiry_date }}</td>
+      <td>
+        <!-- Color-coded badge: red = expired, yellow = warning, green = OK -->
+        {% if item.is_expired %}
+          <span class="badge badge-danger">Expired</span>
+        {% elif item.is_expiring_soon %}
+          <span class="badge badge-warning">Expiring Soon</span>
+        {% elif item.is_low_stock %}
+          <span class="badge badge-warning">Low Stock</span>
+        {% else %}
+          <span class="badge badge-ok">OK</span>
+        {% endif %}
+      </td>
+      <td>
+        <div class="table-actions">
+          <a href="{% url 'pantry:item_edit' item.pk %}" class="btn btn-secondary">Edit</a>
+          <a href="{% url 'pantry:consumption_log_create' item.pk %}" class="btn btn-secondary">Log Usage</a>
+          <a href="{% url 'pantry:item_delete' item.pk %}" class="btn btn-danger">Delete</a>
+        </div>
+      </td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="9">No items found.</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}

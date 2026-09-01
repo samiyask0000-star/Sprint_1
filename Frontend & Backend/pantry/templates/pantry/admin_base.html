@@ -1,0 +1,9 @@
+{% extends 'pantry/base.html' %}
+
+<!-- Shared layout for every admin-only page (dashboard, users, items,
+     shopping lists, consumption logs, feedback, reset codes).
+     Each admin page extends this and fills in admin_content. -->
+{% block content %}
+<h2>Admin Panel</h2>
+{% block admin_content %}{% endblock %}
+{% endblock %}

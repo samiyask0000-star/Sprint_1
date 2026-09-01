@@ -1,0 +1,72 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Shopping List{% endblock %}
+
+{% block content %}
+<h2>Shopping List</h2>
+
+<!-- Quick way to fill the list from items that are already low on stock,
+     without typing anything by hand -->
+<form method="post" action="{% url 'pantry:shopping_list_add_low_stock' %}" class="form-actions">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-secondary">+ Add all low-stock items</button>
+</form>
+
+<h3>Add an item</h3>
+<!-- Rendered field-by-field (not form.as_p) to keep it compact and
+     inline like the search bar on item_list.html -->
+<form method="post" action="{% url 'pantry:shopping_list_add' %}" class="search-form">
+  {% csrf_token %}
+  {{ form.name }}
+  {{ form.category }}
+  {{ form.quantity_needed }}
+  {{ form.unit }}
+  <button type="submit" class="btn btn-primary">Add</button>
+</form>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Quantity Needed</th>
+    <th>Unit</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+  {% for list_item in list_items %}
+    <tr>
+      <td>{{ list_item.name }}</td>
+      <td>{{ list_item.get_category_display }}</td>
+      <td>{{ list_item.quantity_needed }}</td>
+      <td>{{ list_item.get_unit_display }}</td>
+      <td>
+        {% if list_item.is_purchased %}
+          <span class="badge badge-ok">Purchased</span>
+        {% else %}
+          <span class="badge badge-warning">Needed</span>
+        {% endif %}
+      </td>
+      <td>
+        <!-- Each row's actions are tiny inline forms, since toggling or
+             deleting a shopping-list item is low-risk and doesn't need
+             a separate confirmation page like deleting a pantry item does. -->
+        <div class="table-actions">
+          <form method="post" action="{% url 'pantry:shopping_list_toggle' list_item.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">
+              {% if list_item.is_purchased %}Mark not bought{% else %}Mark bought{% endif %}
+            </button>
+          </form>
+          <form method="post" action="{% url 'pantry:shopping_list_delete' list_item.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Delete</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="6">Your shopping list is empty.</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}

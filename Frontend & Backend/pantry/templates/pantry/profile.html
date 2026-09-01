@@ -1,0 +1,18 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<h2>My Profile</h2>
+
+<!-- Read-only account info; profile_user comes from the view (not just
+     "user") so this could later support an admin viewing someone else's
+     profile without changing the template -->
+<div class="profile-card">
+  <p><strong>Username:</strong> {{ profile_user.username }}</p>
+  <p><strong>Email:</strong> {{ profile_user.email|default:"Not provided" }}</p>
+
+  <div class="form-actions">
+    <a href="{% url 'pantry:logout' %}" class="btn btn-danger">Logout</a>
+  </div>
+</div>
+{% endblock %}

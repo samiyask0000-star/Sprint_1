@@ -1,0 +1,16 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h2>Login</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Login</button>
+  <!-- Entry point into the 6-digit code password reset flow -->
+  <a href="{% url 'pantry:password_reset' %}" class="btn btn-secondary">Forgot your password?</a>
+</form>
+<div class="form-actions">
+ Don't have an account?  <a href="{% url 'pantry:register' %}" class="btn btn-secondary">Register</a>
+</div>
+{% endblock %}

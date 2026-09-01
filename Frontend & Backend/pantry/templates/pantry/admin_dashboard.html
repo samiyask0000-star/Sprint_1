@@ -1,0 +1,41 @@
+{% extends 'pantry/admin_base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block admin_content %}
+<!-- Overview stat cards. Each number comes from admin_dashboard_view();
+     clicking a card takes you to the matching detail page. -->
+<div class="card-row">
+  <a href="{% url 'pantry:admin_users_list' %}" class="stat-card">
+    <span class="stat-number">{{ total_users }}</span>
+    <span class="stat-label">Users</span>
+  </a>
+  <a href="{% url 'pantry:admin_items_list' %}" class="stat-card">
+    <span class="stat-number">{{ total_items }}</span>
+    <span class="stat-label">Pantry Items</span>
+  </a>
+  <a href="{% url 'pantry:admin_items_list' %}" class="stat-card warning">
+    <span class="stat-number">{{ low_stock_count }}</span>
+    <span class="stat-label">Low Stock</span>
+  </a>
+  <a href="{% url 'pantry:admin_items_list' %}" class="stat-card warning">
+    <span class="stat-number">{{ expiring_soon_count }}</span>
+    <span class="stat-label">Expiring Soon</span>
+  </a>
+  <a href="{% url 'pantry:admin_items_list' %}" class="stat-card danger">
+    <span class="stat-number">{{ expired_count }}</span>
+    <span class="stat-label">Expired</span>
+  </a>
+  <a href="{% url 'pantry:admin_shopping_list' %}" class="stat-card">
+    <span class="stat-number">{{ total_shopping_items }}</span>
+    <span class="stat-label">Shopping List Items</span>
+  </a>
+  <a href="{% url 'pantry:admin_feedback_list' %}" class="stat-card">
+    <span class="stat-number">{{ total_feedback }}</span>
+    <span class="stat-label">Feedback Messages</span>
+  </a>
+    <a href="{% url 'pantry:admin_reset_codes' %}" class="stat-card">
+    <span class="stat-number">{{ total_reset_codes }}</span>
+    <span class="stat-label">Reset Codes Sent</span>
+  </a>
+</div>
+{% endblock %}

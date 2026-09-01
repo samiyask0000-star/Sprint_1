@@ -1,0 +1,48 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Alerts{% endblock %}
+
+{% block content %}
+<h2>Alerts</h2>
+
+<!-- Three independent sections, each fed by its own queryset from
+     alerts_view() — an item can appear in more than one section
+     (e.g. both low stock and expiring soon) -->
+<div class="alert-section">
+  <h3>Expired Items</h3>
+  {% if expired_items %}
+    <ul>
+      {% for item in expired_items %}
+        <li>{{ item.name }} — expired on {{ item.expiry_date }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No expired items.</p>
+  {% endif %}
+</div>
+
+<div class="alert-section">
+  <h3>Expiring Soon (within 7 days)</h3>
+  {% if expiring_soon_items %}
+    <ul>
+      {% for item in expiring_soon_items %}
+        <li>{{ item.name }} — expires on {{ item.expiry_date }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No items expiring soon.</p>
+  {% endif %}
+</div>
+
+<div class="alert-section">
+  <h3>Low Stock</h3>
+  {% if low_stock_items %}
+    <ul>
+      {% for item in low_stock_items %}
+        <li>{{ item.name }} — {{ item.quantity }} {{ item.get_unit_display }} left (minimum: {{ item.minimum_quantity }})</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No low stock items.</p>
+  {% endif %}
+</div>
+{% endblock %}

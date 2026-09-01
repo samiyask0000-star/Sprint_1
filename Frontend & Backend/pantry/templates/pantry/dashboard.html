@@ -1,0 +1,100 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+<p>Welcome, {{ user.username }}!</p>
+
+{% if total_items == 0 %}
+  <!-- Empty state: shown only for brand-new users with no pantry items
+       yet, so the dashboard gives clear direction instead of just zeros. -->
+  <div class="empty-state">
+    <h3>Your pantry is empty</h3>
+    <p>Add your first item to start tracking stock, expiry dates, and spending.</p>
+    <a href="{% url 'pantry:item_add' %}" class="btn btn-primary">+ Add Your First Item</a>
+  </div>
+{% endif %}
+
+<!-- Stat cards. "warning"/"danger" classes just tint the number color,
+     defined already in style.css. Numbers come from dashboard_view() -->
+<div class="card-row">
+  <a href="{% url 'pantry:item_list' %}" class="stat-card">
+    <span class="stat-number">{{ total_items }}</span>
+    <span class="stat-label">Total Items</span>
+  </a>
+  <a href="{% url 'pantry:alerts' %}" class="stat-card warning">
+    <span class="stat-number">{{ low_stock_count }}</span>
+    <span class="stat-label">Low Stock</span>
+  </a>
+  <a href="{% url 'pantry:alerts' %}" class="stat-card warning">
+    <span class="stat-number">{{ expiring_soon_count }}</span>
+    <span class="stat-label">Expiring Soon</span>
+  </a>
+  <a href="{% url 'pantry:alerts' %}" class="stat-card danger">
+    <span class="stat-number">{{ expired_count }}</span>
+    <span class="stat-label">Expired</span>
+  </a>
+  <a href="{% url 'pantry:item_list' %}" class="stat-card">
+    <span class="stat-number">₹{{ total_expenditure }}</span>
+    <span class="stat-label">Total Expenditure</span>
+  </a>
+</div>
+
+{% if expiring_soon_items %}
+<h3>Needs Attention</h3>
+<div class="alert-section">
+  <ul class="preview-list">
+    {% for item in expiring_soon_items %}
+      <li>
+        <span>{{ item.name }}</span>
+        {% if item.is_expired %}
+          <span class="badge badge-danger">Expired {{ item.expiry_date }}</span>
+        {% else %}
+          <span class="badge badge-warning">Expires {{ item.expiry_date }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'pantry:alerts' %}" class="btn btn-secondary">View all alerts →</a>
+</div>
+{% endif %}
+
+{% if recent_usage %}
+<h3>Recently Used</h3>
+<div class="alert-section">
+  <ul class="preview-list">
+    {% for log in recent_usage %}
+      <li>
+        <span>{{ log.item_name }}</span>
+        <span class="text-muted">{{ log.quantity_used }} {{ log.get_unit_display }} on {{ log.date_used }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'pantry:consumption_history' %}" class="btn btn-secondary">View full history →</a>
+</div>
+{% endif %}
+
+{% if monthly_expenditure %}
+<h3>Monthly Expenditure</h3>
+<table>
+  <tr>
+    <th>Month</th>
+    <th>Total Spent</th>
+  </tr>
+  {% for row in monthly_expenditure %}
+    <tr>
+      <td>{{ row.month|date:"F Y" }}</td>
+      <td>₹{{ row.total }}</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<div class="quick-links">
+  <a href="{% url 'pantry:item_add' %}" class="btn btn-primary">Add Item</a>
+  <a href="{% url 'pantry:item_list' %}" class="btn btn-secondary">View Pantry</a>
+  <a href="{% url 'pantry:shopping_list' %}" class="btn btn-secondary">Shopping List</a>
+  <a href="{% url 'pantry:consumption_history' %}" class="btn btn-secondary">Consumption History</a>
+  <a href="{% url 'pantry:alerts' %}" class="btn btn-secondary">Alerts</a>
+</div>
+{% endblock %}

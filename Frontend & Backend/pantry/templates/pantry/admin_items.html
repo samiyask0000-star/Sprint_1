@@ -1,0 +1,45 @@
+{% extends 'pantry/admin_base.html' %}
+{% block title %}Admin - Pantry Items{% endblock %}
+
+{% block admin_content %}
+<h3>All Pantry Items</h3>
+{% if items %}
+<!-- Every pantry item across every user (owner shown in "Owner" column,
+     unlike item_list.html which only shows the logged-in user's items) -->
+<table>
+  <thead>
+    <tr>
+      <th>Name</th><th>Owner</th><th>Category</th><th>Quantity</th>
+      <th>Purchase Date</th><th>Expiry Date</th><th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.user.username }}</td>
+      <td>{{ item.get_category_display }}</td>
+      <td>{{ item.quantity }} {{ item.get_unit_display }}</td>
+      <td>{{ item.purchase_date }}</td>
+      <td>{{ item.expiry_date }}</td>
+      <td>
+        <!-- Same status priority order as item_list.html:
+             expired > expiring soon > low stock > OK -->
+        {% if item.is_expired %}
+          <span class="badge badge-danger">Expired</span>
+        {% elif item.is_expiring_soon %}
+          <span class="badge badge-warning">Expiring Soon</span>
+        {% elif item.is_low_stock %}
+          <span class="badge badge-warning">Low Stock</span>
+        {% else %}
+          <span class="badge badge-ok">OK</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state"><p>No pantry items found.</p></div>
+{% endif %}
+{% endblock %}

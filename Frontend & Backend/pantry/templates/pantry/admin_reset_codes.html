@@ -1,0 +1,40 @@
+{% extends 'pantry/admin_base.html' %}
+{% block title %}Admin - Reset Codes{% endblock %}
+
+{% block admin_content %}
+<h3>Password Reset Codes</h3>
+{% if reset_codes %}
+<!-- Every 6-digit code ever emailed via the forgot-password flow.
+     Status column: Used (already redeemed) > Expired (past the 15-min
+     window in PasswordResetCode.is_expired()) > Active (still usable). -->
+<table>
+  <thead>
+    <tr>
+      <th>Sent To</th><th>Email</th><th>Code</th><th>Sent At</th><th>Used</th><th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for rc in reset_codes %}
+    <tr>
+      <td>{{ rc.user.username }}</td>
+      <td>{{ rc.user.email|default:"-" }}</td>
+      <td>{{ rc.code }}</td>
+      <td>{{ rc.created_at|date:"M d, Y H:i" }}</td>
+      <td>{{ rc.is_used|yesno:"Yes,No" }}</td>
+      <td>
+        {% if rc.is_used %}
+          <span class="badge badge-ok">Used</span>
+        {% elif rc.is_expired %}
+          <span class="badge badge-danger">Expired</span>
+        {% else %}
+          <span class="badge badge-warning">Active</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state"><p>No reset codes have been sent yet.</p></div>
+{% endif %}
+{% endblock %}

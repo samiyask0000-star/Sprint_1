@@ -1,0 +1,18 @@
+# Virtual environment folders - never upload these, they are huge and
+# machine-specific. Anyone can rebuild them with: pip install -r requirements.txt
+venv/
+myenv/
+env/
+
+# Local SQLite database file (we use MySQL, but Django sometimes creates this)
+db.sqlite3
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Environment variables / secrets (see the SECRET_KEY note below)
+.env
+
+# Editor folders
+.vscode/

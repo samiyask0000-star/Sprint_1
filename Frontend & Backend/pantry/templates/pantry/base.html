@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Smart Pantry Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{% load static %}{% static 'pantry/style.css' %}?v=3" />
+  </head>
+  <body>
+   <!-- Site-wide header, shared by every page that extends this template -->
+   <header class="navbar">
+    <div class="navbar-inner">
+
+        <a class="navbar-brand" href="{% url 'pantry:dashboard' %}">
+            Smart Pantry Management System
+        </a>
+
+             <!-- Superusers see only "Admin Panel" here; everyone else sees
+                  the normal Home/About/Contact links. Combined with
+                  AdminAwareLoginView sending superusers straight to the
+                  admin dashboard on login, this keeps the two roles'
+                  navigation completely separate. -->
+             <nav class="navbar-links">
+            {% if user.is_superuser %}
+              <a href="{% url 'pantry:admin_dashboard' %}">Admin Panel</a>
+            {% else %}
+              <a href="{% url 'pantry:dashboard' %}">Home</a>
+              <a href="{% url 'pantry:about' %}">About Us</a>
+              <a href="{% url 'pantry:contact' %}">Contact Us</a>
+            {% endif %}
+        </nav>
+
+        <div class="navbar-right">
+            {% if user.is_authenticated %}
+                <!-- Circular avatar showing the user's first initial;
+                     also the only way to reach Logout (via profile.html) -->
+                <a href="{% url 'pantry:profile' %}" class="profile-circle">
+                    {{ user.username|first|upper }}
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+</header>
+    <main>
+      <!-- Django messages framework output (success/error banners) -->
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Toggles password field visibility on login/register/reset forms -->
+    <script src="{% static 'pantry/password-toggle.js' %}?v=2"></script>
+  </body>
+</html>

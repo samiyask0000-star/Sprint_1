@@ -1,0 +1,26 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<h2>Contact Us</h2>
+
+<div class="info-content">
+  <p>
+    Have a question, suggestion or problem with the Smart Pantry system?
+    We would love to hear from you.
+  </p>
+  <p><strong>Email:</strong> smartpantrymanagementsystem@gmail.com</p>
+  <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
+</div>
+
+<!-- Feedback form: saved to the Feedback model, tied to the logged-in
+     user automatically (shown below, read-only, not part of the form). -->
+<form method="post" class="contact-form">
+  {% csrf_token %}
+  <p class="text-muted">Submitting as <strong>{{ user.username }}</strong> ({{ user.email|default:"no email on file" }})</p>
+  {{ form.as_p }}
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </div>
+</form>
+{% endblock %}

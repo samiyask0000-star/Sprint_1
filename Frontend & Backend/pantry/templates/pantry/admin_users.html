@@ -1,0 +1,32 @@
+{% extends 'pantry/admin_base.html' %}
+{% block title %}Admin - Users{% endblock %}
+
+{% block admin_content %}
+<h3>All Users</h3>
+{% if users %}
+<!-- Every registered user, newest first. "Pantry Items" is a count
+     via the related_name on PantryItem.user, not a stored field. -->
+<table>
+  <thead>
+    <tr>
+      <th>Username</th><th>Email</th><th>Joined</th>
+      <th>Active</th><th>Superuser</th><th>Pantry Items</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.username }}</td>
+      <td>{{ u.email|default:"-" }}</td>
+      <td>{{ u.date_joined|date:"M d, Y" }}</td>
+      <td>{{ u.is_active|yesno:"Yes,No" }}</td>
+      <td>{{ u.is_superuser|yesno:"Yes,No" }}</td>
+      <td>{{ u.pantry_items.count }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state"><p>No users found.</p></div>
+{% endif %}
+{% endblock %}

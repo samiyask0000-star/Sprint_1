@@ -1,0 +1,31 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Consumption History{% endblock %}
+
+{% block content %}
+<h2>Consumption History</h2>
+<!-- Read-only log; new entries are created from item_list.html's
+     "Log Usage" button, not from this page -->
+<p>A log of everything you've used from your pantry. To log new usage, go to
+   <a href="{% url 'pantry:item_list' %}">Pantry Items</a> and click "Log Usage" on an item.</p>
+
+<table>
+  <tr>
+    <th>Item</th>
+    <th>Quantity Used</th>
+    <th>Unit</th>
+    <th>Date Used</th>
+  </tr>
+  {% for log in logs %}
+    <tr>
+      <td>{{ log.item_name }}</td>
+      <td>{{ log.quantity_used }}</td>
+      <td>{{ log.get_unit_display }}</td>
+      <td>{{ log.date_used }}</td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="4">No usage logged yet.</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}

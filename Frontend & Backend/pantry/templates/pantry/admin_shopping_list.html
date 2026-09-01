@@ -1,0 +1,27 @@
+{% extends 'pantry/admin_base.html' %}
+{% block title %}Admin - Shopping Lists{% endblock %}
+
+{% block admin_content %}
+<h3>All Shopping List Items</h3>
+{% if shopping_items %}
+<!-- Shopping list entries from every user's account -->
+<table>
+  <thead>
+    <tr><th>Name</th><th>Owner</th><th>Category</th><th>Qty Needed</th><th>Purchased</th></tr>
+  </thead>
+  <tbody>
+    {% for si in shopping_items %}
+    <tr>
+      <td>{{ si.name }}</td>
+      <td>{{ si.user.username }}</td>
+      <td>{{ si.get_category_display }}</td>
+      <td>{{ si.quantity_needed }} {{ si.get_unit_display }}</td>
+      <td>{{ si.is_purchased|yesno:"Yes,No" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state"><p>No shopping list items found.</p></div>
+{% endif %}
+{% endblock %}

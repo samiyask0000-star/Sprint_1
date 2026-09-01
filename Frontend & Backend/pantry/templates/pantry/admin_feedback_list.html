@@ -1,0 +1,29 @@
+{% extends 'pantry/admin_base.html' %}
+{% block title %}Admin - Feedback{% endblock %}
+
+{% block admin_content %}
+<h3>Feedback Received</h3>
+{% if feedback_messages %}
+<!-- Messages submitted via the Contact Us form (contact.html) -->
+<table>
+  <thead>
+    <tr>
+      <th>From</th><th>Email</th><th>Subject</th><th>Message</th><th>Received</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for fb in feedback_messages %}
+    <tr>
+      <td>{{ fb.user.username }}</td>
+      <td>{{ fb.user.email|default:"-" }}</td>
+      <td>{{ fb.subject }}</td>
+      <td>{{ fb.message|linebreaksbr }}</td>
+      <td>{{ fb.created_at|date:"M d, Y H:i" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state"><p>No feedback has been submitted yet.</p></div>
+{% endif %}
+{% endblock %}

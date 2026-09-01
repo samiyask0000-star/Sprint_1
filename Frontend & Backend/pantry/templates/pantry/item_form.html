@@ -1,0 +1,39 @@
+{% extends 'pantry/base.html' %}
+{% block title %}{{ action }} Item{% endblock %}
+
+{% block content %}
+<h2>{{ action }} Pantry Item</h2>
+<!-- Shared template for both Add and Edit; {{ action }} ("Add"/"Edit")
+     comes from the view -->
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Save Item</button>
+    <a href="{% url 'pantry:item_list' %}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+<!-- Client-side convenience only: stops the date picker from offering
+     expiry dates before the chosen purchase date, and clears an already-
+     picked expiry date if it becomes invalid. The real validation that
+     actually blocks form submission happens server-side in
+     PantryItemForm.clean() in forms.py. -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const purchaseInput = document.getElementById('id_purchase_date');
+  const expiryInput = document.getElementById('id_expiry_date');
+
+  function syncMinExpiry() {
+    if (purchaseInput.value) {
+      expiryInput.min = purchaseInput.value;
+      if (expiryInput.value && expiryInput.value < purchaseInput.value) {
+        expiryInput.value = '';
+      }
+    }
+  }
+
+  purchaseInput.addEventListener('change', syncMinExpiry);
+  syncMinExpiry(); // also apply on page load, e.g. when editing an existing item
+});
+</script>
+{% endblock %}

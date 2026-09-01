@@ -1,0 +1,15 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<h2>Register Here</h2>
+<!-- RegisterForm enforces letters-only usernames via clean_username() -->
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Register</button>
+</form>
+<div class="form-actions">
+ Already have an account? <a href="{% url 'pantry:login' %}" class="btn btn-secondary">Login</a>
+</div>
+{% endblock %}

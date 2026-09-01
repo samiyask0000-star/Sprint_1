@@ -1,0 +1,16 @@
+{% extends 'pantry/base.html' %}
+{% block title %}Delete Item{% endblock %}
+
+{% block content %}
+<h2>Delete Pantry Item</h2>
+<p>Are you sure you want to delete "{{ item.name }}"? This cannot be undone.</p>
+
+<!-- A real HTML form is required here because Django only deletes on POST,
+     never on a plain link click (GET). This protects against accidental
+     deletion, e.g. from search engines crawling links. -->
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">Yes, delete it</button>
+  <a href="{% url 'pantry:item_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
